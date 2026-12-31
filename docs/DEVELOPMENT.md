@@ -1,6 +1,6 @@
 # Kalm 개발 문서
 
-쓰는 방법은 [README](../README.md)에 있습니다.
+쓰는 방법은 [홈페이지](https://onemorething3d.github.io/kalm/)에 있습니다.
 
 macOS용 카카오톡 광고 차단기입니다. 메뉴 막대 앱 하나로 여러 카카오톡 앱(공식 앱, 이름을 바꾼 사본)에 적용합니다. 카카오톡 앱 파일은 고치지 않고, 화면을 덮는 오버레이도 쓰지 않습니다.
 
@@ -34,7 +34,7 @@ macOS 자동 프록시 설정(PAC)이 `katalk.kakao.com`과 AdFit 광고 서버 
 - 인증서는 Mac마다 새로 만들고 현재 사용자 계정에서만 신뢰합니다. 루트 키는 만들자마자 버립니다. 보관하는 발급 키(`ca/issuer.pem`, 0600)는 위 5개 호스트에만 쓸 수 있도록 이름 제약이 걸려 있습니다.
 - 인증서가 신뢰되지 않거나, 앱이 인증서를 거부하거나, 앱을 구분하지 못하면 건드리지 않고 통과시킵니다.
 - 로그에 응답 본문·헤더·계정 정보를 남기지 않습니다. `stats.json`에는 횟수와 시각만 있습니다.
-- 비밀번호 없이 실행되는 것은 root 소유 헬퍼 `/Library/PrivilegedHelperscripts/kalm/pac-all`(인자 없이만 허용, `/etc/sudoers.d/kalm`) 하나입니다.
+- 비밀번호 없이 실행되는 것은 root 소유 헬퍼 `/Library/PrivilegedHelperTools/kalm/pac-all`(인자 없이만 허용, `/etc/sudoers.d/kalm`) 하나입니다.
 - 이미 다른 프록시를 쓰는 네트워크 서비스는 건드리지 않습니다.
 - 제거하면 PAC·인증서·헬퍼·자동 실행을 모두 되돌립니다. 원래 네트워크 설정은 `/Library/Application Support/Kalm/proxy-baselines/`(root 전용)에 저장합니다.
 
@@ -64,6 +64,10 @@ Xcode Command Line Tools와 Go 1.27 이상이 필요합니다.
 `KALM_SIGN_ID`, `KALM_NOTARY_PROFILE`을 넣으면 `scripts/release.sh`가 서명·공증·스테이플까지 합니다. 없으면 ad-hoc 서명입니다. DMG 창 배치는 `scripts/make_dmg.sh`가 Finder로 저장합니다.
 
 화면 개발에는 `KALM_CLI=$PWD/scripts/mock_kalm`(가짜 엔진)과 `KALM_RENDER_DIR=<폴더>`(설정·설치 창을 PNG로 저장)를 씁니다.
+
+## 홈페이지
+
+`docs/index.html`이 https://onemorething3d.github.io/kalm/ 입니다. `main`에 올리면 GitHub Pages가 `docs/` 폴더를 그대로 공개합니다. 글자를 바꾸면 `./scripts/make_site_font.sh`로 글꼴 파일을 다시 만듭니다(페이지에 쓴 글자만 들어 있습니다). 글꼴은 Wanted Sans(SIL OFL 1.1, `docs/fonts/OFL.txt`)입니다.
 
 ## 확인한 것 (2026-12-31, macOS 27.3, Apple Silicon)
 

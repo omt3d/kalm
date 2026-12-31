@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalm: 맥용 카카오톡 광고 차단 앱</title>
+<meta name="description" content="맥용 카카오톡 광고 차단 앱. 배너가 있던 빈칸까지 제거">
+<link rel="canonical" href="https://onemorething3d.github.io/kalm/">
+<link rel="icon" href="images/icon.png">
+<link rel="preload" href="fonts/wanted-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#ffdb1a">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onemorething3d.github.io/kalm/">
+<meta property="og:title" content="Kalm: 맥용 카카오톡 광고 차단 앱">
+<meta property="og:description" content="카카오톡 광고, 빈칸까지 제거">
+<meta property="og:image" content="https://onemorething3d.github.io/kalm/images/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"Kalm Sans";src:url(fonts/wanted-sans.woff2) format("woff2");font-weight:400 1000;font-display:swap}
+.page{--yellow:#ffdb1a;--ink:#1b1b1e;--grey:#e9ebee;--off:#cfd3da;--sub:#5a5d65;--blue:#aac5d9;--ad:#e5482d;
+  color-scheme:light;background:#fff;color:var(--ink);font:400 17px/1.65 "Kalm Sans",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{margin:0}
+.page *{box-sizing:border-box}
+.page h1,.page h2,.page h3,.page p,.page ol,.page ul,.page dl,.page dd{margin:0;padding:0}
+.page a{color:inherit;text-underline-offset:.2em}
+.page :focus-visible{outline:3px solid #2563eb;outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 48px);margin-inline:auto}
+
+/* hero: the whole band is the app's own header, and its switch works */
+.hero{background:var(--yellow);transition:background-color .35s ease;animation:band 1.9s ease}
+.hero:not(:has(#sw:checked)){background:var(--off)}
+@keyframes band{0%,62%{background-color:var(--off)}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:26px}
+.brand{display:flex;align-items:center;gap:12px;font-size:27px;font-weight:900;letter-spacing:-.03em}
+.brand svg{width:40px;height:40px}
+.bar nav{display:flex;gap:26px;font-weight:600;font-size:16px}
+.bar nav a{text-decoration:none;padding-block:6px}
+.bar nav a:hover{text-decoration:underline}
+.stage{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;align-items:end}
+.say{align-self:center;padding-block:24px 88px}
+.page h1{font-size:clamp(44px,6.7vw,84px);line-height:1.08;font-weight:900;letter-spacing:-.015em}
+.lead{margin-top:26px!important;font-size:20px;line-height:1.55;font-weight:500;max-width:27em}
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;min-height:60px;padding:0 30px;border-radius:14px;background:var(--ink);color:#fff!important;font-size:19px;font-weight:700;text-decoration:none}
+.btn:hover{background:#000}
+.btn:active{transform:translateY(1px)}
+.get span{font-size:15px;font-weight:500;line-height:1.45}
+
+.demo{max-width:420px;width:100%;justify-self:end}
+.switch{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-bottom:20px;cursor:pointer;font-size:25px;font-weight:800;letter-spacing:-.02em;user-select:none}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch i{position:relative;width:92px;height:52px;border-radius:26px;background:#7d8088;transition:background-color .25s;animation:track 1.9s}
+.switch i::after{content:"";position:absolute;top:5px;left:5px;width:42px;height:42px;border-radius:50%;background:#fff;transition:transform .28s cubic-bezier(.3,1.25,.5,1),background-color .25s;animation:knob 1.9s}
+.switch input:checked+i{background:var(--ink)}
+.switch input:checked+i::after{transform:translateX(40px);background:var(--yellow)}
+.switch input:focus-visible+i{outline:3px solid #2563eb;outline-offset:4px}
+@keyframes track{0%,58%{background-color:#7d8088}}
+@keyframes knob{0%,58%{transform:none;background-color:#fff}}
+.switch b{font-weight:inherit;display:grid;text-align:right}
+.switch b span{grid-area:1/1}
+.switch .no{opacity:0;animation:no 1.9s}
+.switch .yes{animation:yes 1.9s}
+.hero:not(:has(#sw:checked)) .no{opacity:1}
+.hero:not(:has(#sw:checked)) .yes{opacity:0}
+@keyframes no{0%,60%{opacity:1}61%{opacity:0}}
+@keyframes yes{0%,60%{opacity:0}61%{opacity:1}}
+
+.chat{display:flex;flex-direction:column;height:468px;background:#fff;border-radius:16px 16px 0 0;overflow:hidden;box-shadow:0 -1px 0 1px rgba(27,27,30,.1)}
+.chat header{display:flex;align-items:center;padding:18px 20px 12px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.dots{display:flex;gap:7px;margin-right:16px}
+.dots i{width:11px;height:11px;border-radius:50%;background:#d5d8de}
+.rows{flex:1;min-height:0;overflow:hidden;list-style:none}
+.rows li{display:grid;grid-template-columns:46px 1fr auto;gap:0 13px;align-items:center;height:69px;padding:0 20px;line-height:1.35}
+.rows i{width:46px;height:46px;border-radius:17px;background:var(--blue)}
+.rows li:nth-child(3n+2) i{background:#c3cfb4}
+.rows li:nth-child(3n) i{background:#d9c3b4}
+.rows b{display:block;font-size:15px;font-weight:700}
+.rows span{display:block;font-size:14px;color:var(--sub)}
+.rows time{font-size:12.5px;color:var(--sub);align-self:start;padding-top:14px}
+.ad{flex:none;height:0;overflow:hidden;transition:height .5s cubic-bezier(.6,0,.15,1);animation:shut 1.9s cubic-bezier(.6,0,.15,1)}
+.hero:not(:has(#sw:checked)) .ad{height:118px}
+@keyframes shut{0%,62%{height:118px}100%{height:0}}
+.ad div{height:118px;padding:20px 22px;background:var(--ad);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ad strong{font-size:24px;line-height:1.2;font-weight:900;letter-spacing:-.03em}
+.ad small{font-size:13px;font-weight:600;border:1.5px solid currentColor;border-radius:5px;padding:1px 7px;align-self:start}
+
+section{padding-block:112px}
+.page h2{font-size:clamp(32px,4.2vw,50px);line-height:1.16;font-weight:900;letter-spacing:-.045em}
+.see{background:var(--grey)}
+.see .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:72px;align-items:start}
+.see img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px rgba(27,27,30,.12),0 30px 60px -28px rgba(27,27,30,.45)}
+.facts{margin-top:44px!important}
+.facts dt{font-weight:800;font-size:20px;letter-spacing:-.02em}
+.facts dd{color:var(--sub)}
+.facts dd+dt{margin-top:26px}
+
+.steps{list-style:none;margin-top:56px!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 72px}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:0 20px;align-content:start}
+.steps .n{font-size:52px;line-height:1;font-weight:900;letter-spacing:-.05em;width:.72em}
+.steps h3{font-size:23px;line-height:1.35;font-weight:800;letter-spacing:-.025em}
+.steps p{margin-top:8px}
+.steps img{display:block;width:100%;max-width:400px;height:auto;margin-top:22px;border-radius:12px;box-shadow:0 0 0 1px rgba(27,27,30,.12)}
+.path{margin-top:12px!important;list-style:none}
+.path li{display:block;padding:9px 0;border-top:1px solid #dfe1e5}
+.path li:last-child{border-bottom:1px solid #dfe1e5}
+
+.use{background:var(--grey)}
+.group{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px 72px;margin-top:56px}
+.group h3{font-size:23px;line-height:1.35;font-weight:800;letter-spacing:-.025em}
+.group h3+p,.group div>p{color:var(--sub)}
+.group dl>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4px 24px;padding-block:14px;border-top:1px solid #cdd1d8}
+.group dl>div:last-child{border-bottom:1px solid #cdd1d8}
+.group dt{font-weight:700}
+
+.know{background:var(--ink);color:#f4f4f5}
+.know .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px}
+.know ul{list-style:none}
+.know li{padding-block:22px;border-top:1px solid #45464d}
+.know li:first-child{border-top:0;padding-top:4px}
+.know strong{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.know li span{color:#c0c2c9}
+
+.ask .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px}
+details{border-top:1px solid #d5d8de}
+details:last-of-type{border-bottom:1px solid #d5d8de}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:22px;cursor:pointer;list-style:none;font-size:20px;font-weight:700;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;width:20px;height:20px;transition:transform .2s}
+details[open] summary svg{transform:rotate(45deg)}
+details pre{margin:-10px 0 26px;padding:14px 16px;border-radius:10px;background:var(--grey);font:14px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all}
+details p{padding-bottom:26px!important;color:var(--sub);max-width:34em}
+
+.more{margin-top:28px!important}
+
+footer{background:var(--yellow);padding-block:80px 48px}
+footer .end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
+footer .links{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:64px;font-weight:600;font-size:16px}
+footer small{display:block;margin-top:22px;font-size:14.5px;line-height:1.6;max-width:52em}
+
+@media (max-width:860px){
+  .page{font-size:16.5px}
+  .stage,.see .wrap,.know .wrap,.ask .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+  .say{padding-block:20px 0}
+  .demo{justify-self:center}
+  .chat{height:400px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:52px}
+  .group{grid-template-columns:minmax(0,1fr)}
+  section{padding-block:80px}
+}
+@media (max-width:520px){
+  .wrap{width:calc(100% - 40px)}
+  .bar nav{gap:18px;font-size:15px}
+  .bar nav a:is([href="#see"],[href="#use"]){display:none}
+  .group dl>div{grid-template-columns:minmax(0,1fr)}
+  .btn{width:100%;justify-content:center}
+  .lead{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.page *,.page *::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="page">
+<div class="hero">
+  <header class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0a20 20 0 1 1 0 40H5a5 5 0 0 1-5-5V20A20 20 0 0 1 20 0Z" fill="#1b1b1e"/><path d="M11 29 29 11" stroke="#ffdb1a" stroke-width="4.4" stroke-linecap="round"/></svg>
+      Kalm
+    </div>
+    <nav aria-label="페이지 메뉴"><a href="#see">기능</a><a href="#install">설치</a><a href="#use">사용법</a><a href="#ask">문제 해결</a></nav>
+  </header>
+  <main class="wrap stage">
+    <div class="say">
+      <h1>카카오톡 광고,<br>빈칸까지 제거</h1>
+      <p class="lead">맥용 카카오톡 광고 차단 앱. <br>한 번 설치하면 맥을 켤 때마다 자동 실행</p>
+      <div class="get">
+        <a class="btn" href="https://github.com/onemorething3d/kalm/releases/latest/download/Kalm.dmg">Kalm 다운로드</a>
+        <span>무료, macOS 13 이상<br>Apple Silicon, Intel</span>
+      </div>
+    </div>
+    <div class="demo">
+      <label class="switch"><b aria-hidden="true"><span class="yes">차단 중</span><span class="no">꺼짐</span></b><input id="sw" type="checkbox" role="switch" checked aria-label="광고 차단 미리보기"><i></i></label>
+      <div class="chat" aria-hidden="true">
+        <header><span class="dots"><i></i><i></i><i></i></span>채팅</header>
+        <ul class="rows">
+          <li><i></i><div><b>우리 가족</b><span>주말에 다 같이 밥 먹자</span></div><time>오후 6:12</time></li>
+          <li><i></i><div><b>점심 모임</b><span>내일 12시, 늘 가던 곳</span></div><time>오후 5:40</time></li>
+          <li><i></i><div><b>동네 책방</b><span>예약한 책 도착</span></div><time>오후 3:05</time></li>
+          <li><i></i><div><b>러닝 크루</b><span>비 오면 다음 주로</span></div><time>오후 1:28</time></li>
+          <li><i></i><div><b>프로젝트 방</b><span>자료 올려 뒀어</span></div><time>오전 11:16</time></li>
+          <li><i></i><div><b>고양이 사진방</b><span>사진 4장</span></div><time>오전 9:02</time></li>
+        </ul>
+        <div class="ad"><div><strong>오늘만 특가!<br>지금 바로 클릭</strong><small>광고</small></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<section class="see" id="see"><div class="wrap">
+  <div>
+    <h2>켜 두면<br>신경 쓸 일 없음</h2>
+    <dl class="facts">
+      <dt>광고 자리까지 제거</dt><dd>배너가 사라진 만큼 채팅 목록이 넓어짐</dd>
+      <dt>맥을 켤 때마다 자동 실행</dt><dd>Kalm을 종료해도 차단은 유지</dd>
+      <dt>앱마다 켜고 끄기</dt><dd>카카오톡이 여러 개여도 따로 설정</dd>
+      <dt>카카오톡은 그대로</dt><dd>카카오톡 앱 파일을 수정하지 않음</dd>
+    </dl>
+  </div>
+  <img loading="lazy" src="images/settings.png" width="760" height="957" alt="Kalm 설정 창. 차단 방식 두 가지와 카카오톡 앱 목록">
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>설치</h2>
+  <ol class="steps">
+    <li><span class="n" aria-hidden="true">1</span><div><h3>앱 옮기기</h3><p>Kalm.dmg를 열고 Kalm을 Applications 폴더로 드래그</p><img loading="lazy" src="images/dmg.png" width="560" height="300" alt="Kalm을 Applications 폴더로 옮기는 창"></div></li>
+    <li><span class="n" aria-hidden="true">2</span><div><h3>처음 열기</h3><p>처음 한 번만 필요한 순서</p>
+      <ul class="path"><li>Kalm 더블 클릭 후 <b>완료</b> 클릭</li><li><b>시스템 설정</b>의 <b>개인정보 보호 및 보안</b> 열기</li><li>맨 아래 Kalm 옆 <b>그래도 열기</b> 클릭</li><li>다시 <b>그래도 열기</b> 클릭 후 Mac 암호 입력</li></ul></div></li>
+    <li><span class="n" aria-hidden="true">3</span><div><h3>설치 클릭</h3><p>암호 창이 두 번 나오면 Mac 암호 입력</p><img loading="lazy" src="images/setup.png" width="440" height="362" alt="Kalm 설치 창"></div></li>
+    <li><span class="n" aria-hidden="true">4</span><div><h3>카카오톡 다시 열기</h3><p>Kalm 설정에서 카카오톡 옆 <b>다시 열기</b> 클릭. <b>보호 중</b>으로 바뀌면 끝. 자동 로그인이 꺼져 있으면 카카오톡 재로그인</p></div></li>
+  </ol>
+</div></section>
+
+<section class="use" id="use"><div class="wrap">
+  <h2>사용법</h2>
+  <div class="group"><div><h3>자주 쓰는 기능</h3><p>설정은 Kalm 앱을 실행하거나 메뉴 막대 아이콘에서 <b>설정…</b> 클릭</p></div><dl>
+    <div><dt>광고 차단 잠깐 끄기</dt><dd>메뉴 막대의 Kalm 아이콘에서 맨 위 <b>광고 차단</b> 클릭</dd></div>
+    <div><dt>특정 카카오톡만 끄기</dt><dd>메뉴 막대의 Kalm 아이콘에서 해당 앱 클릭</dd></div>
+    <div><dt>이름을 바꾼 카카오톡 추가</dt><dd>설정의 카카오톡 앱 오른쪽 <b>+</b> 클릭</dd></div>
+    <div><dt>메뉴 막대 아이콘 숨기기</dt><dd>설정의 <b>Mac 로그인 시 자동 시작</b>을 끄고 메뉴에서 <b>Kalm 종료</b>. 차단은 유지</dd></div>
+  </dl></div>
+  <div class="group"><div><h3>상태 표시</h3><p>메뉴 막대 아이콘이 채워진 원이면 차단 중, 흐린 테두리면 꺼짐</p></div><dl>
+    <div><dt>보호 중</dt><dd>정상 작동</dd></div>
+    <div><dt>다시 열기 필요</dt><dd><b>다시 열기</b>를 클릭하면 적용</dd></div>
+    <div><dt>카카오톡 실행 대기 중</dt><dd>카카오톡을 켜면 적용</dd></div>
+    <div><dt>꺼짐</dt><dd>이 앱은 차단 안 함</dd></div>
+  </dl></div>
+  <div class="group"><div><h3>차단 방식</h3><p>추천은 국가 변경 메인, 광고 서버 차단 보조. 다른 값이면 <b>추천값으로 변경</b> 클릭</p></div><dl>
+    <div><dt>국가 변경</dt><dd>광고 자리까지 제거. 카카오톡을 다시 열면 적용</dd></div>
+    <div><dt>광고 서버 차단</dt><dd>광고 내용만 제거. 바로 적용되고 빈 배너가 남을 수 있음</dd></div>
+    <div><dt>메인</dt><dd>항상 사용</dd></div>
+    <div><dt>보조</dt><dd>다른 방식이 효과 없을 때만 사용</dd></div>
+  </dl></div>
+</div></section>
+
+<section class="know"><div class="wrap">
+  <h2>쓰기 전에<br>알아 둘 것</h2>
+  <ul>
+    <li><strong>카카오와 무관한 비공식 앱</strong><span>로그인 응답의 국가 값을 바꾸는 방식. 카카오 이용약관에 어긋날 수 있고, 국가에 따라 달라지는 기능에 영향을 줄 수 있음</span></li>
+    <li><strong>외부 전송 없음</strong><span>로그인 정보와 대화는 저장하지 않음. 차단 횟수와 작동 기록만 이 맥에 저장</span></li>
+    <li><strong>카카오톡 연결만 처리</strong><span>켜 둔 카카오톡의 로그인·광고 서버 연결만 맥 안에서 처리. 다른 앱과 웹사이트는 열어 보지 않음</span></li>
+    <li><strong>이 맥 전용 인증서</strong><span>맥마다 새로 생성. 카카오톡 로그인·광고 서버 주소 5개에만 사용</span></li>
+    <li><strong>소스 전체 공개</strong><span>MIT 라이선스. <a href="https://github.com/onemorething3d/kalm">GitHub에서 보기</a></span></li>
+  </ul>
+</div></section>
+
+<section class="ask" id="ask"><div class="wrap">
+  <h2>문제 해결</h2>
+  <div>
+    <details open><summary>광고가 다시 보임<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></summary><p>Kalm 설정에 <b>다시 열기 필요</b>가 보이면 <b>다시 열기</b> 클릭. 그래도 보이면 <b>다시 시작</b> 클릭 후 카카오톡 다시 열기</p><p>채팅 목록의 (광고) 채널 메시지는 차단 대상 아님. 카카오톡에서 해당 채널 차단</p></details>
+    <details><summary>카카오톡 로그인이 안 됨<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></summary><p>Kalm 설정의 맨 위 스위치를 끄고 다시 로그인. 끄면 로그인이 될 경우 <a href="https://github.com/onemorething3d/kalm/issues/new/choose">문제 신고</a></p></details>
+    <details><summary>메뉴 막대에 아이콘이 없음<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></summary><p><b>응용 프로그램</b> 폴더에서 Kalm을 열면 설정 창 표시. Bartender 같은 메뉴 막대 정리 앱이 숨겼는지 확인</p></details>
+    <details><summary>"다른 프록시 사용 중이라 제외" 표시<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></summary><p>회사 네트워크나 다른 앱이 이미 프록시를 사용 중. 해당 네트워크에서는 광고가 보일 수 있음. VPN 사용 중에도 작동하지 않을 수 있음</p></details>
+    <details><summary>"손상되었기 때문에 열 수 없습니다" 표시<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></summary><p>이 페이지에서 받은 파일인지 확인 후 <b>터미널</b>에서 실행</p><pre>xattr -dr com.apple.quarantine /Applications/Kalm.app</pre></details>
+    <details><summary>받은 파일 확인<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></summary><p>터미널에서 실행한 결과를 <a href="https://github.com/onemorething3d/kalm/releases/latest">릴리스 페이지</a>의 SHA256SUMS와 비교</p><pre>shasum -a 256 ~/Downloads/Kalm.dmg</pre></details>
+    <details><summary>업데이트 방법<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></summary><p>메뉴 막대에서 Kalm 종료 후 새 Kalm.dmg를 받아 Applications 폴더로 드래그. <b>대치</b> 클릭 후 Kalm 실행. 열리지 않으면 <a href="#install">처음 열기</a> 반복</p></details>
+    <details><summary>제거 방법<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></summary><p>Kalm 설정 맨 아래 <b>제거</b> 클릭 후 <b>휴지통으로 옮기고 종료</b> 클릭. 끝나면 카카오톡 다시 열기</p><p>앱을 휴지통에 바로 버리면 네트워크 설정과 인증서가 남음</p></details>
+    <p class="more">해결되지 않으면 설정의 <b>정보 복사</b> 클릭 후 <a href="https://github.com/onemorething3d/kalm/issues/new/choose">문제 신고</a>에 붙여넣기</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="end"><h2>카카오톡을 조용하게</h2><a class="btn" href="https://github.com/onemorething3d/kalm/releases/latest/download/Kalm.dmg">Kalm 다운로드</a></div>
+  <div class="links"><a href="https://github.com/onemorething3d/kalm">GitHub</a><a href="https://github.com/onemorething3d/kalm/issues/new/choose">문제 신고</a><a href="https://github.com/onemorething3d/kalm/blob/main/LICENSE">MIT 라이선스</a><a href="https://github.com/onemorething3d/kalm/blob/main/NOTICE">출처</a><a href="https://github.com/onemorething3d/kalm/blob/main/docs/DEVELOPMENT.md">개발 문서</a></div>
+  <small>카카오와 무관한 비공식 앱. macOS 27.3, Apple Silicon에서 확인. Intel 맥과 macOS 13~26은 미확인</small>
+</div></footer>
+</body>
+</html>
