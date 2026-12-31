@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Stand-in for the kalm CLI, for GUI development. State: $KALM_MOCK_STATE (JSON file)."""
+import json, os, sys, time
+from pathlib import Path
+p = Path(os.environ.get("KALM_MOCK_STATE", "/tmp/kalm-mock.json"))
+def app(path, name, bid, state, **kw):
+    return dict(dict(path=path, name=name, bundle_id=bid, version="26.5.0", enabled=state != "off", manual=False,
+        missing=False, running=state in ("protected", "needs_relaunch"), country_rewrites=0, ads_blocked=0,
+        last_login=None, state=state), **kw)
+default = dict(version="1.0.0", setup="ready", setup_problems=[], engine_running=True, enabled=True,
+    launch_at_login=True, auto_include=True, methods=dict(country="main", adfit="backup"),
+    networks=dict(total=11, missing=[]), totals=dict(country_rewrites=3, ads_blocked=12),
+    apps=[app("/Applications/KakaoTalk.app", "KakaoTalk", "com.kakao.KakaoTalkMac", "needs_relaunch"),
+          app("/Applications/KakaoTalkNew.app", "KakaoTalkNew", "com.kakao.KakaoTalkDevMac", "protected",
+              country_rewrites=3, ads_blocked=12, last_login="2026-12-31T12:24:00+09:00"),
+          app("/Applications/KakaoTalk Work.app", "KakaoTalk Work", "com.example.KakaoTalkWork", "off", manual=True)])
+s = json.loads(p.read_text()) if p.exists() else default
+a = sys.argv[1:]
+def find(path): return next((x for x in s["apps"] if x["path"] == path), None)
+if a[:1] == ["status"]: print(json.dumps(s, ensure_ascii=False)); sys.exit(0)
+elif a[:1] == ["setup"]: time.sleep(2); s.update(setup="ready", setup_problems=[], engine_running=True)
+elif a[:1] == ["uninstall"]: time.sleep(1); s.update(setup="none", engine_running=False)
+elif a[:1] == ["set"] and len(a) == 3:
+    k, v = a[1], a[2]
+    if k in ("country", "adfit"): s["methods"][k] = v
+    else: s[k.replace("-", "_")] = v == "on"
+elif a[:1] == ["app"] and len(a) == 3:
+    x = find(a[2])
+    if a[1] == "add":
+        if not a[2].endswith(".app"): sys.exit("앱이 아닙니다")
+        if not x: s["apps"].append(app(a[2], Path(a[2]).stem, "com.example.added", "waiting", manual=True))
+    elif x and a[1] == "remove": s["apps"].remove(x)
+    elif x: x["enabled"] = a[1] == "enable"; x["state"] = "waiting" if x["enabled"] else "off"
+elif a[:1] == ["apply-all"]: time.sleep(1); s["networks"]["missing"] = []
+elif a[:1] == ["logs"]: print("mock log line"); sys.exit(0)
+elif a[:1] == ["restart"]: time.sleep(1)
+else: sys.exit("usage")
+p.write_text(json.dumps(s, ensure_ascii=False))
