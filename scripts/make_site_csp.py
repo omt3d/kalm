@@ -20,7 +20,7 @@ policy = "; ".join([
     "default-src 'none'",
     "script-src " + " ".join(hashes),
     "style-src 'unsafe-inline'",
-    "img-src 'self'",
+    "img-src 'self' blob:",  # blob: Safari draws its own video buttons this way
     "media-src 'self'",
     "font-src 'self'",
     "base-uri 'none'",

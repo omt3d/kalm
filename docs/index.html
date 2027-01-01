@@ -2,12 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k/Qgu/vHSEhlmHI4L/9JSKYWwXLJpg8VpXs4J5BhfDc=' 'sha256-hdwUDtukbMKA5zIkyjTv22sFKVFYE+OVbTnIzhniQbw=' 'sha256-cYLrsRTA78g5v5Fl/PSUDgIo1o4ariEkHZHDQPCSAK4=' 'sha256-/r9VCzhPlVUdIFtD+3pFed0ptA98hppjjLJnQvYm7MM='; style-src 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k/Qgu/vHSEhlmHI4L/9JSKYWwXLJpg8VpXs4J5BhfDc=' 'sha256-hdwUDtukbMKA5zIkyjTv22sFKVFYE+OVbTnIzhniQbw=' 'sha256-cYLrsRTA78g5v5Fl/PSUDgIo1o4ariEkHZHDQPCSAK4=' 'sha256-/r9VCzhPlVUdIFtD+3pFed0ptA98hppjjLJnQvYm7MM='; style-src 'unsafe-inline'; img-src 'self' blob:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kalm: 맥용 카카오톡 광고 차단 앱</title>
 <meta name="description" content="맥용 카카오톡 광고 차단 앱, 배너가 있던 빈칸까지 제거">
 <link rel="canonical" href="https://omt3d.github.io/kalm/">
-<link rel="icon" href="images/icon.png">
+<link rel="icon" href="images/favicon.png">
 <link rel="preload" href="fonts/wanted-sans.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#ffdb1a">
 <meta property="og:type" content="website">
@@ -812,7 +812,7 @@ html.js-rv .t-d::after{transition-delay:.08s}
   <h2 class="sr">소개 영상</h2>
   <div class="player paused" id="player">
     <div class="screen">
-    <video id="kv" controls preload="none" playsinline poster="media/kalm-poster.jpg" width="1920" height="1080" aria-label="Kalm 소개 영상"><source src="media/kalm.mp4" type="video/mp4"></video>
+    <video id="kv" controls preload="none" playsinline poster="media/kalm-poster.webp" width="1920" height="1080" aria-label="Kalm 소개 영상"><source src="media/kalm.mp4" type="video/mp4"></video>
     <button class="pp" id="pp" type="button" aria-label="영상 재생" hidden><i><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M12 6.5v25L32 19 12 6.5Z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg></i></button>
     </div>
     <div class="vc" id="vc" hidden>
@@ -917,9 +917,9 @@ html.js-rv .t-d::after{transition-delay:.08s}
       <div class="sb">
         <div><h3>앱 옮기기</h3><p>Kalm.dmg를 열고 Kalm을 Applications 폴더로 드래그</p></div>
         <div class="fig dmg" data-loop>
-          <img loading="lazy" src="images/dmg.png" width="560" height="300" alt="Kalm을 Applications 폴더로 옮기는 창">
+          <img loading="lazy" src="images/dmg.webp" width="560" height="300" alt="Kalm을 Applications 폴더로 옮기는 창">
           <span class="drop" aria-hidden="true"></span>
-          <img class="ghost" loading="lazy" src="images/icon.png" width="256" height="256" alt="" aria-hidden="true">
+          <img class="ghost" loading="lazy" src="images/icon.webp" width="256" height="256" alt="" aria-hidden="true">
           <svg class="cur dmg-cur" viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v18.2l4.6-4.3 3.2 7 3.2-1.5-3.2-6.9h6.4L2 1.5Z" fill="#1b1b1e" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
         </div>
       </div>
@@ -944,7 +944,7 @@ html.js-rv .t-d::after{transition-delay:.08s}
         <div><h3>설치 클릭</h3><p>암호 창이 두 번 나오면 모두 Mac 암호 입력</p>
           <ol class="path"><li><span>첫 번째는 인증서 추가용</span></li><li><span>두 번째는 네트워크 설정용</span></li></ol>
         </div>
-        <div class="fig su" data-loop><img loading="lazy" src="images/setup.png" width="440" height="362" alt="Kalm 설치 창">
+        <div class="fig su" data-loop><img loading="lazy" src="images/setup.webp" width="440" height="362" alt="Kalm 설치 창">
           <svg class="cur su-cur" viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1.5v18.2l4.6-4.3 3.2 7 3.2-1.5-3.2-6.9h6.4L2 1.5Z" fill="#1b1b1e" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
           <div class="su-dim" aria-hidden="true"></div>
           <div class="su-pw" aria-hidden="true">
@@ -985,7 +985,7 @@ html.js-rv .t-d::after{transition-delay:.08s}
     <div class="pin">
     <div class="shot" id="shot">
       <div class="shot-in">
-        <img src="images/settings.png" loading="lazy" width="760" height="957" alt="Kalm 설정 창. 차단 방식 두 가지와 카카오톡 앱 목록">
+        <img src="images/settings.webp" loading="lazy" width="760" height="957" alt="Kalm 설정 창. 차단 방식 두 가지와 카카오톡 앱 목록">
         <div class="hl" aria-hidden="true"></div>
       </div>
       <div class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
