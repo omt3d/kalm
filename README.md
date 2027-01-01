@@ -26,8 +26,8 @@
 ## 설치
 
 1. [Kalm.dmg](https://github.com/omt3d/kalm/releases/latest/download/Kalm.dmg)를 열고 **Kalm**을 **Applications** 폴더로 드래그
-2. Kalm 더블 클릭 후 **완료** 클릭 → **시스템 설정 → 개인정보 보호 및 보안** 맨 아래 **그래도 열기** 클릭
-3. Kalm에서 **설치** 클릭 후 Mac 암호 입력
+2. Kalm 더블 클릭 후 **완료** 클릭 → **시스템 설정 → 개인정보 보호 및 보안** 맨 아래 **그래도 열기** 클릭 → 한 번 더 **그래도 열기** 클릭 후 Mac 암호 입력
+3. Kalm에서 **설치** 클릭 후 Mac 암호 두 번 입력
 4. 카카오톡 옆 **다시 열기** 클릭, **보호 중**으로 바뀌면 끝
 
 막히는 곳이 있으면 [그림으로 보는 설치](https://omt3d.github.io/kalm/#install)

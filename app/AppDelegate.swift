@@ -238,10 +238,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             settingsVisibility.isVisible = false
         }
         model.windowsOpen = unoccludedWindowCount(excluding: closing)
-        let remaining = [settingsWindow, setupWindow].compactMap { $0 }
-            .filter { $0.isVisible && $0 !== closing }.count
-        if remaining == 0 {
-            DispatchQueue.main.async {
+        DispatchQueue.main.async { [weak self] in
+            // Counted after the close: setup closes and opens settings in one go, and hiding
+            // from the Dock then would push the new window behind other apps.
+            guard let self, ![self.settingsWindow, self.setupWindow].contains(where: { $0?.isVisible == true })
+            else { return }
+            // AppKit's own record can lag behind and refuse ("already accessory") while the
+            // Dock icon is still there; going through .regular brings the two back in step.
+            if !NSApp.setActivationPolicy(.accessory) {
+                NSApp.setActivationPolicy(.regular)
                 NSApp.setActivationPolicy(.accessory)
             }
         }
