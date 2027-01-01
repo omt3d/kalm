@@ -5,7 +5,7 @@ here=${0:A:h}
 app=${1:A}
 dmg=${2:A}
 
-work=$(mktemp -d)
+work=$(mktemp -d /tmp/kalm-dmg.XXXXXX) # Finder writes this path into .DS_Store: not the per-user $TMPDIR
 mnt="/Volumes/Kalm"
 [[ ! -e "$mnt" ]] || { echo "Eject $mnt first."; exit 1 }
 trap 'hdiutil detach -quiet "$mnt" 2>/dev/null; rm -rf "$work"' EXIT
@@ -64,6 +64,14 @@ hdiutil attach -quiet -nobrowse -noautoopen -mountpoint "$work/mnt" "$work/rw.dm
 trap 'hdiutil detach -quiet "$work/mnt" 2>/dev/null; rm -rf "$work"' EXIT
 perl -0777 -pi -e 's/vSrnlong\x00\x00\x00\x01/vstltypeicnv/g' "$work/mnt/.DS_Store"
 grep -qa vstltypeicnv "$work/mnt/.DS_Store" || { echo "Could not fix the icon view."; exit 1 }
+# Both files also name this Mac's disk by its UUID. Other Macs never match it (they go by path),
+# so blank it. Written in place: the alias keeps its icon in extended attributes.
+uuid=$(diskutil info -plist /System/Volumes/Data | plutil -extract VolumeUUID raw -)
+for f in "$work/mnt/Applications" "$work/mnt/.DS_Store"; do
+  perl -e 'my ($f, $id) = @ARGV; open(my $h, "+<:raw", $f) or die; local $/; my $d = <$h>;
+    (my $z = $id) =~ s/[^-]/0/g; $d =~ s/$id/$z/g; seek($h, 0, 0); print $h $d; close $h' "$f" "$uuid"
+  ! grep -qa "$uuid" "$f" || { echo "This Mac's disk UUID is still in ${f:t}."; exit 1 }
+done
 rm -rf "$work/mnt/.fseventsd"
 sync
 hdiutil detach -quiet "$work/mnt"
