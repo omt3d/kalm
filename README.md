@@ -13,7 +13,6 @@
 
 <p align="center">
   <a href="https://omt3d.github.io/kalm/#video"><img src="docs/images/preview.webp" width="860" alt="스위치를 켜면 카카오톡 광고가 사라지고, 남은 빈칸까지 대화로 채워지는 모습"></a>
-  <br><sub><a href="https://omt3d.github.io/kalm/#video">소리와 함께 28초 영상 보기</a></sub>
 </p>
 
 ## 특징
