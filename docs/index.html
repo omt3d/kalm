@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k/Qgu/vHSEhlmHI4L/9JSKYWwXLJpg8VpXs4J5BhfDc=' 'sha256-hdwUDtukbMKA5zIkyjTv22sFKVFYE+OVbTnIzhniQbw=' 'sha256-cYLrsRTA78g5v5Fl/PSUDgIo1o4ariEkHZHDQPCSAK4=' 'sha256-QYNn1lg3ds5ZEllKLykAAx/AXzSdIcwQykA16btf5mo='; style-src 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k/Qgu/vHSEhlmHI4L/9JSKYWwXLJpg8VpXs4J5BhfDc=' 'sha256-hdwUDtukbMKA5zIkyjTv22sFKVFYE+OVbTnIzhniQbw=' 'sha256-cYLrsRTA78g5v5Fl/PSUDgIo1o4ariEkHZHDQPCSAK4=' 'sha256-VfqEJdh9g3sUsubrImbp7ts06ZkTPMCJcw+vc5GEVXs='; style-src 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kalm: 맥용 카카오톡 광고 차단 앱</title>
 <meta name="description" content="맥용 카카오톡 광고 차단 앱, 배너가 있던 빈칸까지 제거">
@@ -71,16 +71,21 @@ section[id]{scroll-margin-top:48px}
 /* fixed menu */
 .top{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav);background:#fff;box-shadow:0 1px 0 var(--grey);transition:background-color .3s,box-shadow .3s}
 .top.clear{background:transparent;box-shadow:0 0 0 0 transparent}
-.top.clear.scr{background:var(--yellow)}
-.top.clear.scr:has(~ .hero[data-on="0"]){background:var(--off)}
+/* over the first screen the bar repeats its background, so the color spreads through both as one */
+.top::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--yellow);opacity:0;pointer-events:none;
+  clip-path:circle(var(--r,160vmax) at var(--cx,80%) calc(var(--cy,200px) - var(--sy,0px)));transition:clip-path .9s cubic-bezier(.5,0,.2,1),opacity .3s}
+.top.clear::before{opacity:1}
+.top.clear:has(~ .hero[data-on="0"])::before{clip-path:circle(0px at var(--cx,80%) calc(var(--cy,200px) - var(--sy,0px)))}
+.top.clear.scr{background:var(--yellow);transition:background-color 0s .9s,box-shadow .3s}
+.top.clear.scr:has(~ .hero[data-on="0"]){background:var(--off);transition:background-color 0s,box-shadow .3s}
 .top-in{display:flex;align-items:center;height:100%;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;font-size:24px;font-weight:900;letter-spacing:-.03em;text-decoration:none}
 .brand svg{width:34px;height:34px;flex:none}
 /* logo: black over the colored first screen, yellow on white. Same shape and size */
 .brand .b{fill:var(--yellow);transition:fill .3s}
-.brand .s{stroke:var(--ink);transition:stroke .3s}
+.brand .s{stroke:var(--ink);transition:opacity .3s}
 .top.clear .brand .b{fill:var(--ink)}
-.top.clear .brand .s{stroke:var(--yellow)}
+.top.clear .brand .s{opacity:0} /* the line is a real hole there: whatever color is behind shows through */
 .top nav{display:flex;gap:2px;margin-left:auto}
 .top nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 13px;font-size:16px;font-weight:600;text-decoration:none}
 .top nav a::after{content:"";position:absolute;left:13px;right:13px;bottom:7px;height:3px;border-radius:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
@@ -747,7 +752,7 @@ html.js-rv .t-d::after{transition-delay:.08s}
 <header class="top" id="top">
   <div class="wrap top-in">
     <a class="brand" href="#" aria-label="Kalm 맨 위로">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><path class="b" d="M20 0a20 20 0 1 1 0 40H5a5 5 0 0 1-5-5V20A20 20 0 0 1 20 0Z"/><path class="s" d="M11 29 29 11" stroke-width="4.4" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="40"><path d="M0 0h40v40H0Z" fill="#fff"/><path d="M11 29 29 11" stroke="#000" stroke-width="4.4" stroke-linecap="round"/></mask><path class="b" mask="url(#cut)" d="M20 0a20 20 0 1 1 0 40H5a5 5 0 0 1-5-5V20A20 20 0 0 1 20 0Z"/><path class="s" d="M11 29 29 11" stroke-width="4.4" stroke-linecap="round"/></svg>
       <span>Kalm</span>
     </a>
     <nav aria-label="페이지 메뉴"><a href="#see">기능</a><a href="#install">설치</a><a href="#use">사용법</a></nav>
@@ -1073,7 +1078,7 @@ html.js-rv .t-d::after{transition-delay:.08s}
     function room(){top.style.setProperty('--dlw',sm.offsetWidth+parseFloat(getComputedStyle($('.top-in')).columnGap)+'px')}
     room();addEventListener('resize',room);
     if(window.ResizeObserver)new ResizeObserver(room).observe(sm);
-    function scr(){top.classList.toggle('scr',scrollY>12)}
+    function scr(){top.classList.toggle('scr',scrollY>12);if(top.classList.contains('clear'))top.style.setProperty('--sy',scrollY+'px')}
     addEventListener('scroll',scr,{passive:true});scr();
     new IntersectionObserver(function(es){var e=es[0];top.classList.toggle('show-dl',!e.isIntersecting&&e.boundingClientRect.top<64)},{rootMargin:'-64px 0px 0px 0px'}).observe(dl);
     var links=$$('.top nav a');
@@ -1090,11 +1095,13 @@ html.js-rv .t-d::after{transition-delay:.08s}
     function place(){
       var r=h.getBoundingClientRect(),s=$('.switch i').getBoundingClientRect();
       var cx=s.left+s.width/2-r.left,cy=s.top+s.height/2-r.top;
-      h.style.setProperty('--cx',cx+'px');h.style.setProperty('--cy',cy+'px');
-      h.style.setProperty('--r',(Math.hypot(Math.max(cx,r.width-cx),Math.max(cy,r.height-cy))+4)+'px');
+      var R=Math.hypot(Math.max(cx,r.width-cx),Math.max(cy,r.height-cy))+4;
+      [h,$('#top')].forEach(function(e){e.style.setProperty('--cx',cx+'px');e.style.setProperty('--cy',cy+'px');e.style.setProperty('--r',R+'px')});
     }
     function go(on){
       timers.forEach(clearTimeout);timers=[];
+      /* the phone browser's own bar follows too */
+      t(function(){$('meta[name="theme-color"]').content=on?'#ffdb1a':'#cfd3da'},450);
       if(on){
         set('on','1');
         t(function(){set('ad','0')},520);
