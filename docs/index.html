@@ -75,13 +75,12 @@ section[id]{scroll-margin-top:48px}
 .top.clear.scr:has(~ .hero[data-on="0"]){background:var(--off)}
 .top-in{display:flex;align-items:center;height:100%;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;font-size:24px;font-weight:900;letter-spacing:-.03em;text-decoration:none}
-.brand svg{width:34px;height:34px;flex:none;overflow:visible}
-/* logo: dark square over the colored first screen, only the yellow shape on white */
-.brand rect,.brand g{transform-origin:20px 20px;transition:transform .45s var(--ease),opacity .25s}
-.brand rect{opacity:0;transform:scale(.6)}
-.brand g{transform:scale(.94)}
-.top.clear .brand rect{opacity:1;transform:none}
-.top.clear .brand g{transform:scale(.63)}
+.brand svg{width:34px;height:34px;flex:none}
+/* logo: black over the colored first screen, yellow on white. Same shape and size */
+.brand .b{fill:var(--yellow);transition:fill .3s}
+.brand .s{stroke:var(--ink);transition:stroke .3s}
+.top.clear .brand .b{fill:var(--ink)}
+.top.clear .brand .s{stroke:var(--yellow)}
 .top nav{display:flex;gap:2px;margin-left:auto}
 .top nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 13px;font-size:16px;font-weight:600;text-decoration:none}
 .top nav a::after{content:"";position:absolute;left:13px;right:13px;bottom:7px;height:3px;border-radius:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
@@ -748,7 +747,7 @@ html.js-rv .t-d::after{transition-delay:.08s}
 <header class="top" id="top">
   <div class="wrap top-in">
     <a class="brand" href="#" aria-label="Kalm 맨 위로">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1b1b1e"/><g><path d="M20 0a20 20 0 1 1 0 40H5a5 5 0 0 1-5-5V20A20 20 0 0 1 20 0Z" fill="#ffdb1a"/><path d="M11 29 29 11" stroke="#1b1b1e" stroke-width="4.8" stroke-linecap="round"/></g></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path class="b" d="M20 0a20 20 0 1 1 0 40H5a5 5 0 0 1-5-5V20A20 20 0 0 1 20 0Z"/><path class="s" d="M11 29 29 11" stroke-width="4.4" stroke-linecap="round"/></svg>
       <span>Kalm</span>
     </a>
     <nav aria-label="페이지 메뉴"><a href="#see">기능</a><a href="#install">설치</a><a href="#use">사용법</a></nav>
