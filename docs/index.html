@@ -34,7 +34,7 @@
 <style>
 @font-face{font-family:"Kalm Sans";src:url(fonts/wanted-sans.woff2) format("woff2");font-weight:400 1000;font-display:swap}
 .page{--yellow:#ffdb1a;--ink:#1b1b1e;--grey:#e9ebee;--off:#cfd3da;--sub:#5a5d65;--blue:#aac5d9;--ad:#e5482d;--green:#2f9e57;--warn:#d9730d;--soft:#fff0a0;--ease:cubic-bezier(.16,1,.3,1);--move:cubic-bezier(.5,0,.15,1);--nav:64px;
-  color-scheme:light;background:#fff;color:var(--ink);font:400 17px/1.65 "Kalm Sans",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+  color-scheme:light;background:#fff;color:var(--ink);font:400 17px/1.65 "Kalm Sans",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{margin:0}
 .page *{box-sizing:border-box}
@@ -48,6 +48,7 @@ body{margin:0}
 section[id]{scroll-margin-top:48px}
 .sec{padding-block:112px}
 .page h2{font-size:clamp(32px,4.2vw,50px);line-height:1.16;font-weight:900;letter-spacing:-.045em}
+.page h2.one{white-space:nowrap}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 30px;border-radius:14px;background:var(--ink);color:#fff!important;font-size:19px;font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:background-color .2s,transform .2s var(--ease)}
@@ -144,7 +145,7 @@ html.js .top.show-dl .btn.sm{opacity:1;visibility:visible;transform:none;transit
 .screen{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:16/9}
 .player video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 .player [hidden]{display:none}
-.pp{position:absolute;inset:0;display:grid;place-items:center;width:100%;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pp{position:absolute;inset:0;display:grid;place-items:center;width:100%;padding:0;border:0;background:transparent;cursor:pointer}
 .pp:focus-visible{outline-offset:-6px;border-radius:22px}
 .pp i{grid-area:1/1;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:rgba(27,27,30,.78);color:#fff;opacity:0;transform:scale(1.25);transition:opacity .35s,transform .45s var(--ease)}
 .pp svg{width:38px;height:38px}
@@ -184,7 +185,7 @@ html.js .top.show-dl .btn.sm{opacity:1;visibility:visible;transform:none;transit
 .t-d .cap p{color:#2a2c33}
 
 /* tile a: compare */
-.cmp{position:relative;flex:1;min-height:440px;margin-top:28px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1.5px #d5d8de;--v:.5;--x:calc(22px + (100% - 44px) * var(--v))}
+.cmp{position:relative;flex:1;min-height:440px;margin-top:28px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1.5px #d5d8de;--v:.5;--k:22px;--x:calc(100% * var(--v))}
 .layer{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
 .layer.before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .lh{display:flex;align-items:center;justify-content:space-between;flex:none;height:52px;padding:0 18px;font-weight:800;font-size:18px;letter-spacing:-.02em}
@@ -202,10 +203,11 @@ html.js .top.show-dl .btn.sm{opacity:1;visibility:visible;transform:none;transit
 .mad{flex:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 22px;background:var(--ad);color:#fff;min-height:128px}
 .mad strong{display:inline-block;padding:9px 14px;border-radius:10px;background:#fff;color:var(--ink);font-size:20px;line-height:1.25;font-weight:900;letter-spacing:-.03em}
 .mad small{font-size:14px;font-weight:700;border-radius:6px;padding:1px 9px;align-self:center;background:var(--ink);color:#fff}
-.grip{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:var(--ink);pointer-events:none}
-.grip span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transition:transform .25s var(--ease)}
+.grip{position:absolute;inset:0;pointer-events:none}
+.grip::before{content:"";position:absolute;inset:0 auto 0 calc((100% + 4px) * var(--v) - 4px);width:4px;background:var(--ink)}
+.grip span{position:absolute;top:50%;left:clamp(var(--k) + 6px,var(--x),100% - var(--k) - 6px);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transition:transform .25s var(--ease)}
 .grip svg{width:24px;height:24px}
-.grip em{position:absolute;top:calc(50% + 32px);left:0;transform:translateX(-50%);padding:3px 12px 4px;border-radius:9px;background:var(--ink);color:#fff;font-size:14px;font-style:normal;font-weight:700;white-space:nowrap;transition:opacity .3s}
+.grip em{position:absolute;top:calc(50% + 32px);left:var(--x);transform:translateX(-50%);padding:3px 12px 4px;border-radius:9px;background:var(--ink);color:#fff;font-size:14px;font-style:normal;font-weight:700;white-space:nowrap;transition:opacity .3s}
 .cmp.used .grip em{opacity:0}
 .cmp{cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .cmp:hover .grip span{transform:scale(1.08)}
@@ -418,10 +420,13 @@ html.js-rv .steps>li.in .sb{opacity:1;transform:none}
 .g p{color:var(--sub)}
 .g p+p{margin-top:8px}
 .g p b,.g dd b{font-weight:800;color:var(--ink)}
+.g .m{font-size:20px;line-height:1.45;font-weight:600;color:var(--ink)}
+.g p .rec{display:inline-block;margin-right:9px;padding:0 9px;border-radius:7px;background:var(--yellow);font-size:.92em}
+.g dl.s>div{grid-template-columns:3em minmax(0,1fr)}
 .g dl>div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:2px 16px}
 .g dt{display:flex;align-items:flex-start;gap:8px;font-weight:800}
 .g dt svg{flex:none;width:16px;height:16px;margin-top:6px}
-.g dd{color:var(--sub)}
+.g dd{color:var(--ink)}
 .gb>div{overflow:hidden}
 
 /* with JS the section holds still while the page scrolls through the steps */
@@ -450,6 +455,7 @@ details{border-top:1px solid #d5d8de;interpolate-size:allow-keywords}
 details:last-of-type{border-bottom:1px solid #d5d8de}
 summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:44px;padding-block:22px;cursor:pointer;list-style:none;font-size:20px;font-weight:700;letter-spacing:-.02em}
 summary::-webkit-details-marker{display:none}
+summary:active{opacity:.55}
 summary svg{flex:none;width:20px;height:20px;transition:transform .35s var(--ease)}
 details[open] summary svg{transform:rotate(45deg)}
 @supports selector(::details-content){
@@ -532,6 +538,7 @@ html.js-rv .t-d::after{transition-delay:.08s}
   .sec{padding-block:60px}
   .page h1{font-size:clamp(30px,min(10vw,6svh),46px)}
   .page h2{font-size:27px;line-height:1.22}
+  .page h2.one{font-size:min(27px,7.6vw)}
   .btn{min-height:50px;padding:0 20px;font-size:16px;border-radius:12px}
 
   .top-in{gap:6px}
@@ -578,7 +585,7 @@ html.js-rv .t-d::after{transition-delay:.08s}
   .tile h3,.steps h3,.g h3{font-size:19px;line-height:1.35}
   .tile .cap p{margin-top:3px;font-size:15px}
   .tile .fx{margin-top:18px}
-  .cmp{min-height:372px;margin-top:18px;border-radius:14px}
+  .cmp{--k:19px;min-height:372px;margin-top:18px;border-radius:14px}
   .lh{height:44px;padding:0 14px;font-size:16px}
   .mr li{grid-template-columns:36px 1fr auto;gap:0 10px;min-height:52px;padding:0 14px}
   .mr i{width:36px;height:36px;border-radius:13px}
@@ -626,7 +633,11 @@ html.js-rv .t-d::after{transition-delay:.08s}
   .g dl>div{grid-template-columns:minmax(0,7.8em) minmax(0,1fr);gap:0 12px;padding-block:1px}
   .g dt{gap:6px}
   .g dt svg{width:14px;height:14px;margin-top:5px}
-  .g p+p{margin-top:5px}
+  .g p+p{margin-top:6px}
+  .g h3{font-size:23px}
+  .g .m{font-size:18px}
+  .g p,.g dl{font-size:16px}
+  .g dl.s>div{grid-template-columns:2.6em minmax(0,1fr)}
 
   .know .wrap,.ask .wrap{gap:24px}
   .know li{padding-block:16px;font-size:14.5px}
@@ -644,6 +655,10 @@ html.js-rv .t-d::after{transition-delay:.08s}
   footer .links{gap:0;margin:24px 0 0 -7px;font-size:14px}
   footer .links a{padding-inline:7px}
   footer small{margin-top:4px;font-size:14px}
+}
+@media (max-width:350px){
+  .g dl{font-size:14px}
+  .g dl:not(.s)>div{grid-template-columns:minmax(0,7.4em) minmax(0,1fr);gap:0 8px}
 }
 /* phones and tablets: small icons, finger-sized buttons around them */
 @media (max-width:640px),(pointer:coarse){
@@ -782,7 +797,7 @@ html.js-rv .t-d::after{transition-delay:.08s}
 </div></section>
 
 <section class="sec see" id="see"><div class="wrap">
-  <h2>켜 두면<br>신경 쓸 일 없어요</h2>
+  <h2 class="one">켜 두면 신경 쓸 일 없어요</h2>
   <div class="tiles">
 
     <article class="tile t-a">
@@ -951,35 +966,39 @@ html.js-rv .t-d::after{transition-delay:.08s}
     </div>
     <div class="groups">
       <div class="g"><h3>전체 스위치</h3><div class="gb"><div>
-        <p>Kalm 앱을 열거나 메뉴 막대 아이콘에서 <b>설정…</b>을 클릭하면 이 창이 열려요</p>
-        <p>잠깐 끌 때는 메뉴 막대 아이콘에서 맨 위 <b>광고 차단</b>을 클릭하세요<br>아이콘이 흐린 테두리로 바뀌면 꺼진 상태예요</p>
+        <p class="m">광고 차단을 한 번에 켜고 꺼요</p>
+        <p>메뉴 막대 아이콘에서도 할 수 있어요</p>
       </div></div></div>
       <div class="g"><h3>국가 변경</h3><div class="gb"><div>
-        <p>광고 자리까지 없애요<br>카카오톡을 다시 열면 적용돼요</p>
-        <p><b>메인</b>으로 두는 걸 추천해요</p>
+        <p class="m">광고 자리까지 없애요</p>
+        <p><b class="rec">메인 추천</b>카카오톡을 다시 열면 적용돼요</p>
       </div></div></div>
       <div class="g"><h3>광고 서버 차단</h3><div class="gb"><div>
-        <p>광고 내용만 없애요<br>바로 적용되고, 빈 배너가 남을 수 있어요</p>
-        <p><b>보조</b>로 두는 걸 추천해요</p>
+        <p class="m">광고 내용만 없애요</p>
+        <p><b class="rec">보조 추천</b>빈 배너가 남을 수 있어요</p>
       </div></div></div>
       <div class="g"><h3>메인, 보조, 끔</h3><div class="gb"><div>
-        <p><b>메인</b>은 항상 작동해요<br><b>보조</b>는 다른 방식이 효과 없을 때만 작동해요</p>
-        <p>값이 다르면 <b>추천값으로 변경</b>을 클릭하세요</p>
+        <dl class="s">
+          <div><dt>메인</dt><dd>항상 작동해요</dd></div>
+          <div><dt>보조</dt><dd>다른 방식이 안 될 때만 작동해요</dd></div>
+          <div><dt>끔</dt><dd>작동하지 않아요</dd></div>
+        </dl>
       </div></div></div>
       <div class="g"><h3>카카오톡 상태 표시</h3><div class="gb"><div>
         <dl>
-          <div><dt><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#2f9e57"/><path d="m4.5 8.2 2.3 2.3 4.7-4.8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>보호 중</dt><dd>잘 작동하고 있어요</dd></div>
-          <div><dt><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 15.3 14H.7Z" fill="#d9730d"/><path d="M8 5.6v4M8 11.3v.1" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>다시 열기 필요</dt><dd><b>다시 열기</b>를 클릭하면 적용돼요</dd></div>
-          <div><dt><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="#5a5d65" stroke-width="1.8" stroke-dasharray="3 2.4"/></svg>실행 대기 중</dt><dd>카카오톡을 켜면 적용돼요</dd></div>
-          <div><dt><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="#5a5d65" stroke-width="1.8"/></svg>꺼짐</dt><dd>이 앱은 차단하지 않아요</dd></div>
+          <div><dt><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#2f9e57"/><path d="m4.5 8.2 2.3 2.3 4.7-4.8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>보호 중</dt><dd>잘 막고 있어요</dd></div>
+          <div><dt><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 15.3 14H.7Z" fill="#d9730d"/><path d="M8 5.6v4M8 11.3v.1" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>다시 열기 필요</dt><dd><b>다시 열기</b>를 클릭하세요</dd></div>
+          <div><dt><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="#5a5d65" stroke-width="1.8" stroke-dasharray="3 2.4"/></svg>실행 대기 중</dt><dd>카카오톡을 켜면 시작돼요</dd></div>
+          <div><dt><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="#5a5d65" stroke-width="1.8"/></svg>꺼짐</dt><dd>차단하지 않아요</dd></div>
         </dl>
       </div></div></div>
       <div class="g"><h3>앱마다 켜고 끄기</h3><div class="gb"><div>
-        <p>오른쪽 스위치로 특정 카카오톡만 끌 수 있어요<br>메뉴 막대 아이콘에서 앱을 클릭해도 돼요</p>
-        <p>이름을 바꾼 카카오톡은 <b>+</b>를 클릭해 추가하세요</p>
+        <p class="m">카카오톡마다 따로 켜고 꺼요</p>
+        <p>목록에 없으면 <b>+</b>로 추가하세요</p>
       </div></div></div>
       <div class="g"><h3>관리</h3><div class="gb"><div>
-        <p>메뉴 막대 아이콘을 숨기려면 <b>Mac 로그인 시 자동 시작</b>을 끄고, 메뉴에서 <b>Kalm 종료</b>를 클릭하세요<br>차단은 유지돼요</p>
+        <p class="m">자동 시작을 끄거나 앱을 제거해요</p>
+        <p>Kalm을 종료해도 차단은 유지돼요</p>
       </div></div></div>
     </div>
     </div>
@@ -1141,38 +1160,58 @@ html.js-rv .t-d::after{transition-delay:.08s}
 
   /* compare slider */
   safe(function(){
-    var box=$('#cmp'),inp=$('#cmp-r'),raf=0,nudged=false;
-    function upd(){
-      box.style.setProperty('--v',(inp.value/100).toFixed(3));
+    var box=$('#cmp'),inp=$('#cmp-r'),raf=0,nudged=false,v=.5;
+    function put(n){
+      v=Math.max(0,Math.min(1,n));inp.value=Math.round(v*100);
+      box.style.setProperty('--v',v.toFixed(4));
       inp.setAttribute('aria-valuetext','차단 전 '+inp.value+'퍼센트');
     }
     function stop(){if(raf){cancelAnimationFrame(raf);raf=0}nudged=true}
-    inp.addEventListener('input',function(){stop();box.classList.add('used');upd()});
+    function glide(to){ /* slows down into the edge */
+      stop();
+      if(RM){put(to);return}
+      raf=requestAnimationFrame(function step(){
+        var d=to-v;
+        if(Math.abs(d)<.002){raf=0;put(to);return}
+        put(v+d*.2);raf=requestAnimationFrame(step);
+      });
+    }
+    inp.addEventListener('input',function(){stop();box.classList.add('used');put(inp.value/100)});
     inp.addEventListener('keydown',stop);
-    var drag=false,from=null;
+    var drag=false,from=null,touch=false,x0=0,v0=0,tr=[];
     function at(e){
       var q=box.getBoundingClientRect();
-      inp.value=Math.round(Math.max(0,Math.min(1,(e.clientX-q.left-22)/(q.width-44)))*100);
-      box.classList.add('used');upd();
+      put(touch?v0+(e.clientX-x0)/q.width:(e.clientX-q.left)/q.width);
+      box.classList.add('used');
+      tr.push([e.timeStamp,e.clientX]);if(tr.length>6)tr.shift();
+    }
+    function done(e){
+      if(!drag)return;drag=false;
+      if(from)return;
+      /* a flick goes all the way, and close to an edge it settles there */
+      var f=tr[0],l=tr[tr.length-1],dt=l&&f?l[0]-f[0]:0,sp=dt>0&&e.timeStamp-l[0]<80?(l[1]-f[1])/dt:0;
+      if(touch&&Math.abs(sp)>.35)glide(sp>0?1:0);
+      else if(v<.08)glide(0);
+      else if(v>.92)glide(1);
     }
     box.addEventListener('pointerdown',function(e){
-      if(e.button)return;
-      stop();drag=true;
+      if(e.button||!e.isPrimary)return;
+      drag=true;tr=[];touch=e.pointerType==='touch';
       try{box.setPointerCapture(e.pointerId)}catch(x){}
-      from=e.pointerType==='touch'?[e.clientX,e.clientY]:null;
-      if(!from)at(e);
+      from=touch?[e.clientX,e.clientY]:null;
+      if(!from){stop();at(e)}
     });
     box.addEventListener('pointermove',function(e){
-      if(!drag)return;
+      if(!drag||!e.isPrimary)return;
       if(from){ /* a finger has to move sideways first, so scrolling past leaves it alone */
         var dx=Math.abs(e.clientX-from[0]),dy=Math.abs(e.clientY-from[1]);
         if(dy>dx&&dy>6){drag=false;return}
         if(dx<7)return;
-        from=null;
+        from=null;stop();x0=e.clientX;v0=v;
       }
       at(e);
     });
-    ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){box.addEventListener(n,function(){drag=false})});
+    ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){box.addEventListener(n,done)});
     if(!RM&&HAS_IO){
       var o=new IntersectionObserver(function(es){
         if(!es[0].isIntersecting||nudged)return;
@@ -1181,14 +1220,13 @@ html.js-rv .t-d::after{transition-delay:.08s}
         (function step(ts){
           if(t0===null)t0=ts;
           var p=Math.min(1,(ts-t0)/D),e=(1-Math.cos(Math.PI*p))/2;
-          inp.value=Math.round(50+16*Math.sin(2*Math.PI*e));
-          upd();
-          if(p<1)raf=requestAnimationFrame(step);else{raf=0;inp.value=50;upd()}
+          put(.5+.16*Math.sin(2*Math.PI*e));
+          if(p<1)raf=requestAnimationFrame(step);else{raf=0;put(.5)}
         })(performance.now());
       },{threshold:.7});
       o.observe(box);
     }
-    upd();
+    put(.5);
   });
 
   /* per-app switches */
