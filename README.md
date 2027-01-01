@@ -12,7 +12,7 @@
 <p align="center"><sub>무료 · macOS 13 이상 · Apple Silicon, Intel</sub></p>
 
 <p align="center">
-  <a href="https://omt3d.github.io/kalm/#video"><img src="docs/images/preview.webp" width="860" alt="스위치를 켜면 카카오톡 광고가 사라지고, 남은 빈칸까지 대화로 채워지는 모습"></a>
+  <a href="https://omt3d.github.io/kalm/"><img src="docs/images/banner.png" width="860" alt="카카오톡 광고, 빈칸까지 제거. 광고가 있던 자리까지 대화로 채워진 채팅창"></a>
 </p>
 
 ## 특징
