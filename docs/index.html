@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k/Qgu/vHSEhlmHI4L/9JSKYWwXLJpg8VpXs4J5BhfDc=' 'sha256-hdwUDtukbMKA5zIkyjTv22sFKVFYE+OVbTnIzhniQbw=' 'sha256-cYLrsRTA78g5v5Fl/PSUDgIo1o4ariEkHZHDQPCSAK4=' 'sha256-QYNn1lg3ds5ZEllKLykAAx/AXzSdIcwQykA16btf5mo='; style-src 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kalm: 맥용 카카오톡 광고 차단 앱</title>
 <meta name="description" content="맥용 카카오톡 광고 차단 앱, 배너가 있던 빈칸까지 제거">
@@ -22,6 +23,8 @@
 <script>
 (function(){
   var d=document.documentElement;
+  /* shown inside another site: stay hidden, so nobody can wrap the download button in a fake page */
+  if(window.top!==window.self){d.style.display='none';return}
   d.classList.add('js');
   try{
     if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -35,6 +38,12 @@
 @font-face{font-family:"Kalm Sans";src:url(fonts/wanted-sans.woff2) format("woff2");font-weight:400 1000;font-display:swap}
 .page{--yellow:#ffdb1a;--ink:#1b1b1e;--grey:#e9ebee;--off:#cfd3da;--sub:#5a5d65;--blue:#aac5d9;--ad:#e5482d;--green:#2f9e57;--warn:#d9730d;--soft:#fff0a0;--ease:cubic-bezier(.16,1,.3,1);--move:cubic-bezier(.5,0,.15,1);--nav:64px;
   color-scheme:light;background:#fff;color:var(--ink);font:400 17px/1.65 "Kalm Sans",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+/* nothing on the page turns blue when dragged over; only the terminal command can be selected */
+.page{-webkit-user-select:none;user-select:none}
+.page img,.page a,.page svg{-webkit-user-drag:none}
+.page img{-webkit-touch-callout:none}
+.page .cmd pre,.page textarea{-webkit-user-select:text;user-select:text}
+.page ::selection{background:#ffdb1a;color:#1b1b1e}
 html{scroll-behavior:smooth}
 body{margin:0}
 .page *{box-sizing:border-box}
@@ -1311,11 +1320,14 @@ html.js-rv .t-d::after{transition-delay:.08s}
     addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);upd();
   });
 
+  /* Firefox has no CSS for this: pictures and links do not come off the page when dragged */
+  document.addEventListener('dragstart',function(e){e.preventDefault()});
+
   /* copy buttons */
   safe(function(){
     var live=$('#live');
     function legacy(text){
-      var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;top:0';
+      var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;top:0;-webkit-user-select:text;user-select:text';
       document.body.appendChild(ta);ta.select();var ok=false;
       try{ok=document.execCommand('copy')}catch(e){}
       ta.remove();return ok;
