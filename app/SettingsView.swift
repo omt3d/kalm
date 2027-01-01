@@ -714,12 +714,12 @@ struct SettingsContent: View {
                     .buttonStyle(QuietButtonStyle())
 
                     Button("GitHub") {
-                        openURL("https://github.com/onemorething3d/kalm")
+                        openURL("https://github.com/omt3d/kalm")
                     }
                     .buttonStyle(QuietButtonStyle())
 
                     Button(L10n.reportIssue) {
-                        openURL("https://github.com/onemorething3d/kalm/issues/new/choose")
+                        openURL("https://github.com/omt3d/kalm/issues/new/choose")
                     }
                     .buttonStyle(QuietButtonStyle())
                 }

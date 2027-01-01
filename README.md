@@ -1,12 +1,12 @@
 <h1 align="center">Kalm</h1>
 <p align="center">맥용 카카오톡 광고 차단 앱</p>
 <p align="center">
-  <a href="https://onemorething3d.github.io/kalm/"><img src="docs/images/home.png" width="860" alt="카카오톡 광고, 빈칸까지 제거. 광고가 사라진 채팅 목록과 켜진 Kalm 스위치"></a>
+  <a href="https://omt3d.github.io/kalm/"><img src="docs/images/home.png" width="860" alt="카카오톡 광고, 빈칸까지 제거. 광고가 사라진 채팅 목록과 켜진 Kalm 스위치"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/onemorething3d/kalm/releases/latest/download/Kalm.dmg"><b>⬇️ Kalm 다운로드</b></a>
+  <a href="https://github.com/omt3d/kalm/releases/latest/download/Kalm.dmg"><b>⬇️ Kalm 다운로드</b></a>
   &nbsp;&nbsp;
-  <a href="https://onemorething3d.github.io/kalm/"><b>홈페이지</b></a><br>
+  <a href="https://omt3d.github.io/kalm/"><b>홈페이지</b></a><br>
   <sub>무료 · macOS 13 이상 · Apple Silicon·Intel</sub>
 </p>
 
@@ -20,17 +20,17 @@
 
 ## 설치
 
-1. [Kalm.dmg](https://github.com/onemorething3d/kalm/releases/latest/download/Kalm.dmg)를 열고 **Kalm**을 **Applications** 폴더로 드래그
+1. [Kalm.dmg](https://github.com/omt3d/kalm/releases/latest/download/Kalm.dmg)를 열고 **Kalm**을 **Applications** 폴더로 드래그
 2. Kalm 더블 클릭 후 **완료** 클릭 → **시스템 설정 → 개인정보 보호 및 보안** 맨 아래 **그래도 열기** 클릭
 3. Kalm에서 **설치** 클릭 후 Mac 암호 입력
 4. 카카오톡 옆 **다시 열기** 클릭. **보호 중**으로 바뀌면 끝
 
 ## 자세한 안내
 
-[그림으로 보는 설치](https://onemorething3d.github.io/kalm/#install) ·
-[사용법](https://onemorething3d.github.io/kalm/#use) ·
-[문제 해결·업데이트](https://onemorething3d.github.io/kalm/#ask) ·
-[문제 신고](https://github.com/onemorething3d/kalm/issues/new/choose) ·
+[그림으로 보는 설치](https://omt3d.github.io/kalm/#install) ·
+[사용법](https://omt3d.github.io/kalm/#use) ·
+[문제 해결·업데이트](https://omt3d.github.io/kalm/#ask) ·
+[문제 신고](https://github.com/omt3d/kalm/issues/new/choose) ·
 [개발 문서](docs/DEVELOPMENT.md)
 
 ## 제거

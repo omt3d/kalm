@@ -1,6 +1,6 @@
 # Kalm 개발 문서
 
-쓰는 방법은 [홈페이지](https://onemorething3d.github.io/kalm/)에 있습니다.
+쓰는 방법은 [홈페이지](https://omt3d.github.io/kalm/)에 있습니다.
 
 macOS용 카카오톡 광고 차단기입니다. 메뉴 막대 앱 하나로 여러 카카오톡 앱(공식 앱, 이름을 바꾼 사본)에 적용합니다. 카카오톡 앱 파일은 고치지 않고, 화면을 덮는 오버레이도 쓰지 않습니다.
 
@@ -67,7 +67,7 @@ Xcode Command Line Tools와 Go 1.27 이상이 필요합니다.
 
 ## 홈페이지
 
-`docs/index.html`이 https://onemorething3d.github.io/kalm/ 입니다. `main`에 올리면 GitHub Pages가 `docs/` 폴더를 그대로 공개합니다. 글자를 바꾸면 `./scripts/make_site_font.sh`로 글꼴 파일을 다시 만듭니다(페이지에 쓴 글자만 들어 있습니다). 글꼴은 Wanted Sans(SIL OFL 1.1, `docs/fonts/OFL.txt`)입니다.
+`docs/index.html`이 https://omt3d.github.io/kalm/ 입니다. `main`에 올리면 GitHub Pages가 `docs/` 폴더를 그대로 공개합니다. 글자를 바꾸면 `./scripts/make_site_font.sh`로 글꼴 파일을 다시 만듭니다(페이지에 쓴 글자만 들어 있습니다). 글꼴은 Wanted Sans(SIL OFL 1.1, `docs/fonts/OFL.txt`)입니다.
 
 ## 확인한 것 (2026-12-31, macOS 27.3, Apple Silicon)
 
