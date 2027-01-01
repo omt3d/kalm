@@ -185,8 +185,8 @@ html.js .top.show-dl .btn.sm{opacity:1;visibility:visible;transform:none;transit
 .t-d .cap p{color:#2a2c33}
 
 /* tile a: compare */
-.cmp{position:relative;flex:1;min-height:440px;margin-top:28px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1.5px #d5d8de;--v:.5;--k:22px;--x:calc(100% * var(--v))}
-.layer{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
+.cmp{position:relative;flex:1;min-height:440px;margin-top:28px;border-radius:18px;box-shadow:0 0 0 1.5px #d5d8de;--v:.5;--x:calc(2px + (100% - 4px) * var(--v))}
+.layer{position:absolute;inset:0;display:flex;flex-direction:column;border-radius:inherit;overflow:hidden;background:#fff}
 .layer.before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .lh{display:flex;align-items:center;justify-content:space-between;flex:none;height:52px;padding:0 18px;font-weight:800;font-size:18px;letter-spacing:-.02em}
 .layer.before .lh{justify-content:flex-start;gap:12px}
@@ -203,9 +203,8 @@ html.js .top.show-dl .btn.sm{opacity:1;visibility:visible;transform:none;transit
 .mad{flex:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 22px;background:var(--ad);color:#fff;min-height:128px}
 .mad strong{display:inline-block;padding:9px 14px;border-radius:10px;background:#fff;color:var(--ink);font-size:20px;line-height:1.25;font-weight:900;letter-spacing:-.03em}
 .mad small{font-size:14px;font-weight:700;border-radius:6px;padding:1px 9px;align-self:center;background:var(--ink);color:#fff}
-.grip{position:absolute;inset:0;pointer-events:none}
-.grip::before{content:"";position:absolute;inset:0 auto 0 calc((100% + 4px) * var(--v) - 4px);width:4px;background:var(--ink)}
-.grip span{position:absolute;top:50%;left:clamp(var(--k) + 6px,var(--x),100% - var(--k) - 6px);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transition:transform .25s var(--ease)}
+.grip{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(var(--ink),var(--ink)) no-repeat calc(100% * var(--v)) 0/4px 100%}
+.grip span{position:absolute;top:50%;left:var(--x);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transition:transform .25s var(--ease)}
 .grip svg{width:24px;height:24px}
 .grip em{position:absolute;top:calc(50% + 32px);left:var(--x);transform:translateX(-50%);padding:3px 12px 4px;border-radius:9px;background:var(--ink);color:#fff;font-size:14px;font-style:normal;font-weight:700;white-space:nowrap;transition:opacity .3s}
 .cmp.used .grip em{opacity:0}
@@ -430,8 +429,15 @@ html.js-rv .steps>li.in .sb{opacity:1;transform:none}
 .gb>div{overflow:hidden}
 
 /* with JS the section holds still while the page scrolls through the steps */
-.lay.live{--st:110svh;height:calc(100svh - var(--nav) + 7*var(--st));margin-top:20px}
+.lay.live{--st:80svh;position:relative;height:calc(100svh - var(--nav) + 7*var(--st));margin-top:20px}
 .live .pin{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));margin-top:0;align-content:start;padding-top:max(24px,(100svh - var(--nav) - 655px)/2)}
+/* one swipe, one step: each step has a stop in its middle. Going back up is free */
+.stop{position:absolute;left:0;width:1px;height:1px;top:calc((var(--i) - .5)*var(--st) - var(--nav));pointer-events:none}
+@media (pointer:coarse){
+  html{scroll-snap-type:y proximity}
+  .stop{scroll-snap-align:start;scroll-snap-stop:always}
+  .lay.up .stop{scroll-snap-align:none}
+}
 .live .g{padding-block:6px}
 .live .g h3 button{cursor:pointer;color:var(--sub);transition:color .3s}
 .live .g h3 button:hover,.live .g.on h3 button{color:var(--ink)}
@@ -585,14 +591,14 @@ html.js-rv .t-d::after{transition-delay:.08s}
   .tile h3,.steps h3,.g h3{font-size:19px;line-height:1.35}
   .tile .cap p{margin-top:3px;font-size:15px}
   .tile .fx{margin-top:18px}
-  .cmp{--k:19px;min-height:372px;margin-top:18px;border-radius:14px}
+  .cmp{min-height:372px;margin-top:18px;border-radius:14px}
   .lh{height:44px;padding:0 14px;font-size:16px}
   .mr li{grid-template-columns:36px 1fr auto;gap:0 10px;min-height:52px;padding:0 14px}
   .mr i{width:36px;height:36px;border-radius:13px}
   .mad{min-height:106px;padding:0 14px}
   .mad strong{font-size:16px;padding:7px 11px}
   .plus{right:12px;bottom:12px;padding:4px 11px 5px;font-size:15px}
-  .grip span{width:38px;height:38px;margin:-19px 0 0 -19px}
+  .grip span{width:36px;height:36px;margin:-18px 0 0 -18px}
   .grip em{top:calc(50% + 26px)}
   .desk{height:152px}
   .desk::after{top:66px}
@@ -621,7 +627,7 @@ html.js-rv .t-d::after{transition-delay:.08s}
   .path li::before{width:24px;height:24px;border-radius:7px;font-size:14px}
 
   /* window above, one explanation below */
-  .lay.live{--st:130svh;margin-top:0}
+  .lay.live{--st:75svh;margin-top:0}
   .pin{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:26px}
   .live .pin{align-content:start;gap:14px;padding-top:12px}
   .live .shot{width:min(100%,calc((100svh - var(--nav) - 232px) * 760 / 957))}
@@ -1273,7 +1279,34 @@ html.js-rv .t-d::after{transition-delay:.08s}
       b.addEventListener('focus',function(){if(b.matches(':focus-visible')&&cur!==i+1)go(i+1)});
       return b;
     });
+    gs.forEach(function(g,i){var m=document.createElement('i');m.className='stop';m.style.setProperty('--i',i+1);lay.appendChild(m)});
     lay.classList.add('live');
+    /* touch: only the way down has stops */
+    var ty=0;
+    addEventListener('touchstart',function(e){ty=e.touches[0].clientY},{passive:true});
+    addEventListener('touchmove',function(e){
+      var d=e.touches[0].clientY-ty;
+      if(Math.abs(d)>5)lay.classList.toggle('up',d>0);
+    },{passive:true});
+    /* wheel and trackpad: one push ends at the next step. What is left of it is used up there,
+       which cannot be seen because the section stands still */
+    var max=Infinity,wt=0,wd=0,held=0;
+    function at(){return Math.max(0,Math.min(N,Math.floor(-start()/step()+.5+.01)))} /* stops passed so far */
+    addEventListener('wheel',function(e){
+      if(e.ctrlKey||!e.deltaY)return;
+      var t=Date.now(),d=e.deltaY,a=Math.abs(d),gap=t-wt>140;
+      if(d<0){max=Infinity;held=0}
+      else if(gap||wd<=0||max===Infinity||held&&t-held>450&&(a>wd*1.3&&a>6||a>=wd&&a>=60)){
+        var k=at();max=k<N?k+1:Infinity;held=0;
+      }
+      wt=t;wd=d;
+    },{passive:true});
+    addEventListener('scroll',function(){
+      if(max===Infinity||Date.now()-wt>400||Date.now()<lock)return;
+      var over=-start()-(max-.5)*step();
+      if(over>=-1&&!held)held=Date.now();
+      if(over>1)scrollTo({top:scrollY-over,behavior:'instant'});
+    },{passive:true});
     function ask(){if(!tick)tick=requestAnimationFrame(upd)}
     addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);upd();
   });
