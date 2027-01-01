@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k/Qgu/vHSEhlmHI4L/9JSKYWwXLJpg8VpXs4J5BhfDc=' 'sha256-hdwUDtukbMKA5zIkyjTv22sFKVFYE+OVbTnIzhniQbw=' 'sha256-cYLrsRTA78g5v5Fl/PSUDgIo1o4ariEkHZHDQPCSAK4=' 'sha256-VfqEJdh9g3sUsubrImbp7ts06ZkTPMCJcw+vc5GEVXs='; style-src 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k/Qgu/vHSEhlmHI4L/9JSKYWwXLJpg8VpXs4J5BhfDc=' 'sha256-hdwUDtukbMKA5zIkyjTv22sFKVFYE+OVbTnIzhniQbw=' 'sha256-cYLrsRTA78g5v5Fl/PSUDgIo1o4ariEkHZHDQPCSAK4=' 'sha256-5E9frhol4kY8tRvKkIAM+WqfDYWKUUXTeiZ66o4J9UI='; style-src 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kalm: 맥용 카카오톡 광고 차단 앱</title>
 <meta name="description" content="맥용 카카오톡 광고 차단 앱, 배너가 있던 빈칸까지 제거">
@@ -448,14 +448,15 @@ html.js-rv .steps>li.in .sb{opacity:1;transform:none}
 .gb>div{overflow:hidden}
 
 /* with JS the section holds still while the page scrolls through the steps */
-.lay.live{--st:80svh;position:relative;height:calc(100svh - var(--nav) + 7*var(--st));margin-top:20px}
+.lay.live{--st:80svh;position:relative;height:calc(100svh - var(--nav) + 6.5*var(--st));margin-top:20px}
 .live .pin{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));margin-top:0;align-content:start;padding-top:max(24px,(100svh - var(--nav) - 655px)/2)}
-/* one swipe, one step: each step has a stop in its middle. Going back up is free */
-.stop{position:absolute;left:0;width:1px;height:1px;top:calc((var(--i) - .5)*var(--st) - var(--nav));pointer-events:none}
+/* one swipe, one step. The first stop is where the window arrives, the others one step apart. Going back up is free */
+.stop{position:absolute;left:0;width:1px;height:1px;top:calc((var(--i) - 1)*var(--st) - var(--nav));pointer-events:none}
 @media (pointer:coarse){
   html{scroll-snap-type:y proximity}
   .stop{scroll-snap-align:start;scroll-snap-stop:always}
-  .lay.up .stop{scroll-snap-align:none}
+  .lay.up .stop,.stop.past{scroll-snap-align:none}
+  .lay.live{--st:100svh} /* longer than any finger can drag, so one swipe cannot pass two steps */
 }
 .live .g{padding-block:6px}
 .live .g h3 button{cursor:pointer;color:var(--sub);transition:color .3s}
@@ -646,14 +647,14 @@ html.js-rv .t-d::after{transition-delay:.08s}
   .path li::before{width:24px;height:24px;border-radius:7px;font-size:14px}
 
   /* window above, one explanation below */
-  .lay.live{--st:75svh;margin-top:0}
+  .lay.live{margin-top:0}
   .pin{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:26px}
   .live .pin{align-content:start;gap:14px;padding-top:12px}
   .live .shot{width:min(100%,calc((100svh - var(--nav) - 232px) * 760 / 957))}
   .shot-in{border-radius:12px}
   .hl{border-width:2px;border-radius:8px;box-shadow:0 0 0 2px #fff,0 0 0 200vmax rgba(27,27,30,.5)}
   .live .pips{display:flex;gap:5px;margin-top:14px}
-  .pips i{flex:1;height:4px;border-radius:2px;background:#c3c7cf;transition:background-color .3s}
+  .pips i{flex:1;height:4px;border-radius:2px;background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 0/calc(var(--p,0)*100%) 100% #c3c7cf;transition:background-color .3s}
   .pips i.on{background:var(--ink)}
   .g dl>div{grid-template-columns:minmax(0,7.8em) minmax(0,1fr);gap:0 12px;padding-block:1px}
   .g dt{gap:6px}
@@ -1270,7 +1271,7 @@ html.js-rv .t-d::after{transition-delay:.08s}
 
   /* usage: the window stays, the highlight and the explanation follow the scroll */
   safe(function(){
-    var lay=$('.lay'),pin=$('.pin'),sh=$('#shot'),gs=$$('.g'),pips=$$('.pips i'),N=gs.length,cur=0,lock=0,tick=0;
+    var lay=$('.lay'),pin=$('.pin'),sh=$('#shot'),gs=$$('.g'),pips=$$('.pips i'),N=gs.length,cur=0,lock=0,tick=0,zt=0;
     function set(n){
       if(n===cur)return;cur=n;sh.dataset.a=n;
       gs.forEach(function(g,i){
@@ -1280,18 +1281,23 @@ html.js-rv .t-d::after{transition-delay:.08s}
       });
     }
     function start(){return lay.getBoundingClientRect().top-parseFloat(getComputedStyle(pin).top)}
-    function step(){return (lay.offsetHeight-pin.offsetHeight)/N}
+    function step(){return (lay.offsetHeight-pin.offsetHeight)/(N-.5)}
     function upd(){
       tick=0;
       if(Date.now()<lock)return;
       var gone=-start();
-      sh.classList.toggle('zoom',gone>step()*.15); /* the whole window first, then closer */
+      /* the whole window first; it comes closer a moment after it has arrived */
+      if(gone<-4){clearTimeout(zt);zt=0;sh.classList.remove('zoom')}
+      else if(gone>step()*.25)sh.classList.add('zoom');
+      else if(!zt)zt=setTimeout(function(){sh.classList.add('zoom')},800);
       if(!cur&&gone<-innerHeight*.5)return;
-      set(Math.max(1,Math.min(N,Math.floor(gone/step())+1)));
+      var n=Math.max(1,Math.min(N,Math.floor(gone/step()+.5)+1)),p=Math.max(0,Math.min(1,(gone/step()-n+1)*2));
+      pips.forEach(function(e,i){e.style.setProperty('--p',i===n?p:0)}); /* the next bar fills on the way there */
+      set(n);
     }
     function go(n){
       lock=Date.now()+900;setTimeout(upd,920);set(n);sh.classList.add('zoom');
-      scrollTo({top:scrollY+start()+(n-.5)*step()});
+      scrollTo({top:scrollY+start()+(n-1)*step()});
     }
     var btns=gs.map(function(g,i){
       var h=$('h3',g),b=document.createElement('button');
@@ -1301,10 +1307,15 @@ html.js-rv .t-d::after{transition-delay:.08s}
       return b;
     });
     gs.forEach(function(g,i){var m=document.createElement('i');m.className='stop';m.style.setProperty('--i',i+1);lay.appendChild(m)});
-    lay.classList.add('live');
-    /* touch: only the way down has stops */
+    var stops=$$('.stop',lay);
+    lay.classList.add('live','up');
+    /* touch: only the way down has stops, and only those ahead, so a small swipe is never pulled back */
     var ty=0;
-    addEventListener('touchstart',function(e){ty=e.touches[0].clientY},{passive:true});
+    addEventListener('touchstart',function(e){
+      ty=e.touches[0].clientY;
+      var gone=-start(),st=step();
+      stops.forEach(function(m,i){m.classList.toggle('past',i*st<gone+4)});
+    },{passive:true});
     addEventListener('touchmove',function(e){
       var d=e.touches[0].clientY-ty;
       if(Math.abs(d)>5)lay.classList.toggle('up',d>0);
@@ -1312,7 +1323,7 @@ html.js-rv .t-d::after{transition-delay:.08s}
     /* wheel and trackpad: one push ends at the next step. What is left of it is used up there,
        which cannot be seen because the section stands still */
     var max=Infinity,wt=0,wd=0,held=0;
-    function at(){return Math.max(0,Math.min(N,Math.floor(-start()/step()+.5+.01)))} /* stops passed so far */
+    function at(){return Math.max(0,Math.min(N,Math.floor(-start()/step()+1.01)))} /* stops passed so far */
     addEventListener('wheel',function(e){
       if(e.ctrlKey||!e.deltaY)return;
       var t=Date.now(),d=e.deltaY,a=Math.abs(d),gap=t-wt>140;
@@ -1324,7 +1335,7 @@ html.js-rv .t-d::after{transition-delay:.08s}
     },{passive:true});
     addEventListener('scroll',function(){
       if(max===Infinity||Date.now()-wt>400||Date.now()<lock)return;
-      var over=-start()-(max-.5)*step();
+      var over=-start()-(max-1)*step();
       if(over>=-1&&!held)held=Date.now();
       if(over>1)scrollTo({top:scrollY-over,behavior:'instant'});
     },{passive:true});
