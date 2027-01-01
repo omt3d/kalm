@@ -24,7 +24,7 @@ body:
     id: versions
     attributes:
       label: Kalm 버전과 카카오톡 버전
-      placeholder: 예) Kalm 1.1.2, 카카오톡 26.11.0
+      placeholder: 예) Kalm 1.1.3, 카카오톡 26.11.0
     validations:
       required: true
   - type: input
