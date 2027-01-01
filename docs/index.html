@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k/Qgu/vHSEhlmHI4L/9JSKYWwXLJpg8VpXs4J5BhfDc=' 'sha256-hdwUDtukbMKA5zIkyjTv22sFKVFYE+OVbTnIzhniQbw=' 'sha256-cYLrsRTA78g5v5Fl/PSUDgIo1o4ariEkHZHDQPCSAK4=' 'sha256-5E9frhol4kY8tRvKkIAM+WqfDYWKUUXTeiZ66o4J9UI='; style-src 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k/Qgu/vHSEhlmHI4L/9JSKYWwXLJpg8VpXs4J5BhfDc=' 'sha256-hdwUDtukbMKA5zIkyjTv22sFKVFYE+OVbTnIzhniQbw=' 'sha256-cYLrsRTA78g5v5Fl/PSUDgIo1o4ariEkHZHDQPCSAK4=' 'sha256-/r9VCzhPlVUdIFtD+3pFed0ptA98hppjjLJnQvYm7MM='; style-src 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kalm: 맥용 카카오톡 광고 차단 앱</title>
 <meta name="description" content="맥용 카카오톡 광고 차단 앱, 배너가 있던 빈칸까지 제거">
@@ -654,8 +654,8 @@ html.js-rv .t-d::after{transition-delay:.08s}
   .shot-in{border-radius:12px}
   .hl{border-width:2px;border-radius:8px;box-shadow:0 0 0 2px #fff,0 0 0 200vmax rgba(27,27,30,.5)}
   .live .pips{display:flex;gap:5px;margin-top:14px}
-  .pips i{flex:1;height:4px;border-radius:2px;background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 0/calc(var(--p,0)*100%) 100% #c3c7cf;transition:background-color .3s}
-  .pips i.on{background:var(--ink)}
+  .pips i{flex:1;height:4px;border-radius:2px;background:#c3c7cf;overflow:hidden}
+  .pips i::before{content:"";display:block;height:100%;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .25s var(--ease)}
   .g dl>div{grid-template-columns:minmax(0,7.8em) minmax(0,1fr);gap:0 12px;padding-block:1px}
   .g dt{gap:6px}
   .g dt svg{width:14px;height:14px;margin-top:5px}
@@ -1271,15 +1271,16 @@ html.js-rv .t-d::after{transition-delay:.08s}
 
   /* usage: the window stays, the highlight and the explanation follow the scroll */
   safe(function(){
-    var lay=$('.lay'),pin=$('.pin'),sh=$('#shot'),gs=$$('.g'),pips=$$('.pips i'),N=gs.length,cur=0,lock=0,tick=0,zt=0;
+    var lay=$('.lay'),pin=$('.pin'),sh=$('#shot'),gs=$$('.g'),pips=$$('.pips i'),N=gs.length,cur=0,lock=0,tick=0,zt=0,since=0,cap=Infinity,hold=false;
     function set(n){
-      if(n===cur)return;cur=n;sh.dataset.a=n;
+      if(n===cur)return;cur=n;since=Date.now();sh.dataset.a=n;
       gs.forEach(function(g,i){
         g.classList.toggle('on',i===n-1);
         if(i===n-1)btns[i].setAttribute('aria-current','step');else btns[i].removeAttribute('aria-current');
-        pips[i].classList.toggle('on',i<n);
       });
     }
+    /* bars passed are full, the next one fills on the way there */
+    function bars(p){pips.forEach(function(e,i){e.style.setProperty('--p',i<cur?1:i===cur?p:0)})}
     function start(){return lay.getBoundingClientRect().top-parseFloat(getComputedStyle(pin).top)}
     function step(){return (lay.offsetHeight-pin.offsetHeight)/(N-.5)}
     function upd(){
@@ -1288,15 +1289,16 @@ html.js-rv .t-d::after{transition-delay:.08s}
       var gone=-start();
       /* the whole window first; it comes closer a moment after it has arrived */
       if(gone<-4){clearTimeout(zt);zt=0;sh.classList.remove('zoom')}
-      else if(gone>step()*.25)sh.classList.add('zoom');
+      else if(gone>step()*.25&&cap>1)sh.classList.add('zoom');
       else if(!zt)zt=setTimeout(function(){sh.classList.add('zoom')},800);
       if(!cur&&gone<-innerHeight*.5)return;
       var n=Math.max(1,Math.min(N,Math.floor(gone/step()+.5)+1)),p=Math.max(0,Math.min(1,(gone/step()-n+1)*2));
-      pips.forEach(function(e,i){e.style.setProperty('--p',i===n?p:0)}); /* the next bar fills on the way there */
-      set(n);
+      if(hold)return; /* turned by a swipe: what is left of an earlier scroll must not turn it back */
+      if(n>=cap){n=cap;p=0}
+      set(n);if(mode!=='step')bars(p);
     }
     function go(n){
-      lock=Date.now()+900;setTimeout(upd,920);set(n);sh.classList.add('zoom');
+      cap=Infinity;hold=false;lock=Date.now()+900;setTimeout(upd,920);set(n);bars(0);sh.classList.add('zoom');
       scrollTo({top:scrollY+start()+(n-1)*step()});
     }
     var btns=gs.map(function(g,i){
@@ -1309,23 +1311,64 @@ html.js-rv .t-d::after{transition-delay:.08s}
     gs.forEach(function(g,i){var m=document.createElement('i');m.className='stop';m.style.setProperty('--i',i+1);lay.appendChild(m)});
     var stops=$$('.stop',lay);
     lay.classList.add('live','up');
-    /* touch: only the way down has stops, and only those ahead, so a small swipe is never pulled back */
-    var ty=0;
+    /* touch, on the way down. One swipe is one step at most:
+       - coming from above, however long or hard, it ends at the first step
+       - inside, the page is not scrolled at all; the swipe itself turns to the next step
+       The page's own position is put right afterwards, which cannot be seen because the section stands still.
+       The way up is ordinary scrolling */
+    var mode='',touching=false,byTouch=false,fired=false,x0=0,y0=0,g0=0,c0=0,idle=0;
+    function jump(n){scrollTo({top:scrollY+start()+(n-1)*step(),behavior:'instant'})}
+    function next(){fired=true;set(cur+1);cap=cur;hold=true;sh.classList.add('zoom');bars(0);jump(cur);later()}
+    function rested(){return Date.now()-since>450}
     addEventListener('touchstart',function(e){
-      ty=e.touches[0].clientY;
-      var gone=-start(),st=step();
-      stops.forEach(function(m,i){m.classList.toggle('past',i*st<gone+4)});
+      var t=e.touches[0],st=step();
+      touching=byTouch=true;fired=false;x0=t.clientX;y0=t.clientY;g0=hold?(cur-1)*st:-start();c0=cur;
+      mode=e.touches.length>1?'free':'';
+      cap=g0>(N-1)*st-4?Infinity:g0<-4?1:Math.max(1,c0)+(rested()?1:0);
+      lay.classList.remove('up');
+      stops.forEach(function(m,i){m.classList.toggle('past',i*st<g0+4)});
     },{passive:true});
     addEventListener('touchmove',function(e){
-      var d=e.touches[0].clientY-ty;
-      if(Math.abs(d)>5)lay.classList.toggle('up',d>0);
+      if(mode==='step')return;
+      var d=e.touches[0].clientY-y0;
+      if(Math.abs(d)<=5)return;
+      lay.classList.toggle('up',d>0);
+      if(d>0){cap=Infinity;hold=false}
     },{passive:true});
+    lay.addEventListener('touchmove',function(e){
+      var t=e.touches[0],d=y0-t.clientY;
+      if(!mode){
+        if(!d&&t.clientX===x0)return;
+        mode=e.cancelable&&d>0&&d>Math.abs(t.clientX-x0)&&cur&&cur<N&&g0>=-4&&g0<(N-1)*step()-4?'step':'free';
+      }
+      if(mode!=='step')return;
+      if(e.cancelable)e.preventDefault();
+      if(fired)return;
+      if(d>=70&&rested())next();else bars(rested()?Math.max(0,Math.min(1,d/70)):0);
+    },{passive:false});
+    function lift(e){
+      if(e.touches.length)return;
+      touching=false;
+      if(mode==='step'&&!fired){if(y0-e.changedTouches[0].clientY>24&&rested())next();else bars(0)}
+      mode='';later();
+    }
+    addEventListener('touchend',lift,{passive:true});addEventListener('touchcancel',lift,{passive:true});
+    function later(){clearTimeout(idle);if(byTouch)idle=setTimeout(settle,140)}
+    function settle(){
+      if(touching||!cur||Date.now()<lock)return;
+      var gone=-start(),st=step();
+      if(gone>=-4&&gone<(N-.5)*st&&(cur<N||gone<(N-1)*st)&&Math.abs(gone-(cur-1)*st)>2)jump(cur);
+      cap=Infinity;hold=false;
+    }
+    addEventListener('scroll',later,{passive:true});
+    addEventListener('keydown',function(){byTouch=hold=false;cap=Infinity});
     /* wheel and trackpad: one push ends at the next step. What is left of it is used up there,
        which cannot be seen because the section stands still */
     var max=Infinity,wt=0,wd=0,held=0;
     function at(){return Math.max(0,Math.min(N,Math.floor(-start()/step()+1.01)))} /* stops passed so far */
     addEventListener('wheel',function(e){
       if(e.ctrlKey||!e.deltaY)return;
+      byTouch=hold=false;cap=Infinity;
       var t=Date.now(),d=e.deltaY,a=Math.abs(d),gap=t-wt>140;
       if(d<0){max=Infinity;held=0}
       else if(gap||wd<=0||max===Infinity||held&&t-held>450&&(a>wd*1.3&&a>6||a>=wd&&a>=60)){
